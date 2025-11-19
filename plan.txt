@@ -1,0 +1,47 @@
+1. Identify all collectibles
+collectibles = empty list
+
+for each row r in map:
+    for each col c in row:
+        if map[r][c] == COIN or map[r][c] == SURPRISE:
+            add (r, c) to collectibles
+
+2. Compute distance to each collectible
+
+Use Manhattan distance (good for grids):
+best_target = null
+best_distance = infinity
+
+for each (r, c) in collectibles:
+    distance = abs(r - mario_row) + abs(c - mario_col)
+    if distance < best_distance:
+        best_distance = distance
+        best_target = (r, c)
+
+3. Decide movement direction
+if best_target is null:
+    return default movement (e.g. RIGHT)
+
+target_row, target_col = best_target
+mario_row,  mario_col  = Mario position
+
+if target_col > mario_col:
+    move RIGHT
+else if target_col < mario_col:
+    move LEFT
+
+if target_row < mario_row:
+    if canJump():
+        JUMP
+
+if target is above and reachable:
+    return JUMP
+
+else if target is to the right:
+    return RIGHT
+
+else if target is to the left:
+    return LEFT
+
+else:
+    return default (RIGHT)
